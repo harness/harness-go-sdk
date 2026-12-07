@@ -117,6 +117,30 @@ func TestCreateLdapSettings_WireFormat(t *testing.T) {
 	assert.Equal(t, "ou=users,dc=example,dc=com", user["base_d_n"])
 }
 
+func TestCreateLdapSettings_EmptyGroupSettingsSerializedAsEmptyList(t *testing.T) {
+	// The backend accepts "no group query" only as an explicit empty list, so
+	// the field must be present as [] rather than omitted or null.
+	for name, mutate := range map[string]func(*LdapSettingsDTO){
+		"empty slice": func(s *LdapSettingsDTO) { s.LdapGroupSettings = []LdapGroupSettingsDTO{} },
+		"nil":         func(s *LdapSettingsDTO) { s.LdapGroupSettings = nil },
+	} {
+		t.Run(name, func(t *testing.T) {
+			server, lastReq := serve(t, http.StatusOK, sampleResponseBody)
+
+			settings := sampleSettings()
+			mutate(&settings)
+			_, _, err := newTestClient(server.URL).LdapSettingsApi.CreateLdapSettings(context.Background(), settings)
+			require.NoError(t, err)
+
+			var reqBody map[string]map[string]json.RawMessage
+			require.NoError(t, json.Unmarshal(lastReq.body, &reqBody))
+			raw, present := reqBody["ldap_settings"]["ldap_group_settings"]
+			require.True(t, present, "ldap_group_settings must be present in the request body")
+			assert.JSONEq(t, `[]`, string(raw))
+		})
+	}
+}
+
 func TestGetLdapSettings_WireFormat(t *testing.T) {
 	server, lastReq := serve(t, http.StatusOK, sampleResponseBody)
 

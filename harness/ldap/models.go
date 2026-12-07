@@ -15,7 +15,9 @@ type LdapSettingsDTO struct {
 	SsoType                string                     `json:"sso_type,omitempty"`
 	LdapConnectionSettings *LdapConnectionSettingsDTO `json:"ldap_connection_settings,omitempty"`
 	LdapUserSettings       []LdapUserSettingsDTO      `json:"ldap_user_settings,omitempty"`
-	LdapGroupSettings      []LdapGroupSettingsDTO     `json:"ldap_group_settings,omitempty"`
+	// No omitempty: the backend accepts "no group query" only as an explicit empty
+	// list, so an empty slice must serialize as [] rather than being dropped.
+	LdapGroupSettings []LdapGroupSettingsDTO `json:"ldap_group_settings"`
 }
 
 type LdapConnectionSettingsDTO struct {

@@ -20,7 +20,7 @@ type LdapSettingsApiService struct {
 // Returns 400 "Ldap settings already exist for this account." when one exists.
 func (s *LdapSettingsApiService) CreateLdapSettings(ctx context.Context, settings LdapSettingsDTO) (LdapSettingsResponse, *http.Response, error) {
 	var out LdapSettingsResponse
-	resp, err := s.client.do(ctx, http.MethodPost, "/v1/ldap-settings", LdapSettingsRequest{LdapSettings: &settings}, &out)
+	resp, err := s.client.do(ctx, http.MethodPost, "/v1/ldap-settings", LdapSettingsRequest{LdapSettings: withDefaultGroupSettings(settings)}, &out)
 	return out, resp, err
 }
 
@@ -42,8 +42,17 @@ func (s *LdapSettingsApiService) GetLdapSettingsByIdentifier(ctx context.Context
 // UpdateLdapSettings replaces the account's LDAP configuration (full-body PUT).
 func (s *LdapSettingsApiService) UpdateLdapSettings(ctx context.Context, identifier string, settings LdapSettingsDTO) (LdapSettingsResponse, *http.Response, error) {
 	var out LdapSettingsResponse
-	resp, err := s.client.do(ctx, http.MethodPut, "/v1/ldap-settings/"+identifier, LdapSettingsRequest{LdapSettings: &settings}, &out)
+	resp, err := s.client.do(ctx, http.MethodPut, "/v1/ldap-settings/"+identifier, LdapSettingsRequest{LdapSettings: withDefaultGroupSettings(settings)}, &out)
 	return out, resp, err
+}
+
+// withDefaultGroupSettings defaults a nil group settings list to an empty one:
+// the API accepts "no group query" only as an explicit empty list, never null.
+func withDefaultGroupSettings(settings LdapSettingsDTO) *LdapSettingsDTO {
+	if settings.LdapGroupSettings == nil {
+		settings.LdapGroupSettings = []LdapGroupSettingsDTO{}
+	}
+	return &settings
 }
 
 // DeleteLdapSettings deletes the account's LDAP configuration. Returns 404 when
