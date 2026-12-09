@@ -13,6 +13,7 @@ type RulesRuleUidBody struct {
 	Description string                 `json:"description,omitempty"`
 	Identifier  string                 `json:"identifier,omitempty"`
 	Pattern     *ProtectionPattern     `json:"pattern,omitempty"`
+	RepoTarget  *ProtectionRepoTarget  `json:"repo_target,omitempty"`
 	State       *EnumRuleState         `json:"state,omitempty"`
 	Type_       *OpenapiRuleType       `json:"type,omitempty"`
 	Uid         string                 `json:"uid,omitempty"`

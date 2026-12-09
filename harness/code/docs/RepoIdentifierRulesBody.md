@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Description** | **string** |  | [optional] [default to null]
 **Identifier** | **string** |  | [optional] [default to null]
 **Pattern** | [***ProtectionPattern**](ProtectionPattern.md) |  | [optional] [default to null]
+**RepoTarget** | [***ProtectionRepoTarget**](ProtectionRepoTarget.md) |  | [optional] [default to null]
 **State** | [***EnumRuleState**](EnumRuleState.md) |  | [optional] [default to null]
 **Type_** | [***OpenapiRuleType**](OpenapiRuleType.md) |  | [optional] [default to null]
 **Uid** | **string** |  | [optional] [default to null]

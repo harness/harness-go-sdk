@@ -83,6 +83,11 @@ Class | Method | HTTP request | Description
 *RepositoryApi* | [**UpdateRepository**](docs/RepositoryApi.md#updaterepository) | **Patch** /repos/{repo_identifier} | Update repository
 *ResourceApi* | [**ListGitignore**](docs/ResourceApi.md#listgitignore) | **Get** /resources/gitignore | List available gitignore names
 *ResourceApi* | [**ListLicenses**](docs/ResourceApi.md#listlicenses) | **Get** /resources/license | List available license names
+*RulesApi* | [**SpaceRuleAdd**](docs/RulesApi.md#spaceruleadd) | **Post** /rules | Add acc/org/proj protection rule
+*RulesApi* | [**SpaceRuleDelete**](docs/RulesApi.md#spaceruledelete) | **Delete** /rules/{rule_identifier} | Delete acc/org/proj protection rule
+*RulesApi* | [**SpaceRuleGet**](docs/RulesApi.md#spaceruleget) | **Get** /rules/{rule_identifier} | Get acc/org/proj protection rule
+*RulesApi* | [**SpaceRuleList**](docs/RulesApi.md#spacerulelist) | **Get** /rules | List acc/org/proj protection rules
+*RulesApi* | [**SpaceRuleUpdate**](docs/RulesApi.md#spaceruleupdate) | **Patch** /rules/{rule_identifier} | Update acc/org/proj protection rule
 *StatusChecksApi* | [**ListStatusCheckRecent**](docs/StatusChecksApi.md#liststatuscheckrecent) | **Get** /repos/{repo_identifier}/checks/recent | List recent status check
 *StatusChecksApi* | [**ListStatusCheckResults**](docs/StatusChecksApi.md#liststatuscheckresults) | **Get** /repos/{repo_identifier}/checks/commits/{commit_sha} | List status check results
 *StatusChecksApi* | [**ReportStatusCheckResults**](docs/StatusChecksApi.md#reportstatuscheckresults) | **Put** /repos/{repo_identifier}/checks/commits/{commit_sha} | Report status check results
@@ -166,6 +171,8 @@ Class | Method | HTTP request | Description
  - [ProtectionDefPullReq](docs/ProtectionDefPullReq.md)
  - [ProtectionDefStatusChecks](docs/ProtectionDefStatusChecks.md)
  - [ProtectionPattern](docs/ProtectionPattern.md)
+ - [ProtectionRepoTarget](docs/ProtectionRepoTarget.md)
+ - [ProtectionRepoTargetFilter](docs/ProtectionRepoTargetFilter.md)
  - [RepoBranch](docs/RepoBranch.md)
  - [RepoCommitDivergence](docs/RepoCommitDivergence.md)
  - [RepoCommitDivergenceRequest](docs/RepoCommitDivergenceRequest.md)
@@ -181,6 +188,8 @@ Class | Method | HTTP request | Description
  - [RepoSubmoduleContent](docs/RepoSubmoduleContent.md)
  - [RepoSymlinkContent](docs/RepoSymlinkContent.md)
  - [ReposImportBody](docs/ReposImportBody.md)
+ - [RulesBody](docs/RulesBody.md)
+ - [RulesRuleIdentifierBody](docs/RulesRuleIdentifierBody.md)
  - [RulesRuleUidBody](docs/RulesRuleUidBody.md)
  - [TypesCheck](docs/TypesCheck.md)
  - [TypesCheckPayload](docs/TypesCheckPayload.md)

@@ -55,6 +55,8 @@ type APIClient struct {
 
 	ResourceApi *ResourceApiService
 
+	RulesApi *RulesApiService
+
 	StatusChecksApi *StatusChecksApiService
 
 	UploadApi *UploadApiService
@@ -82,6 +84,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.PullreqApi = (*PullreqApiService)(&c.common)
 	c.RepositoryApi = (*RepositoryApiService)(&c.common)
 	c.ResourceApi = (*ResourceApiService)(&c.common)
+	c.RulesApi = (*RulesApiService)(&c.common)
 	c.StatusChecksApi = (*StatusChecksApiService)(&c.common)
 	c.UploadApi = (*UploadApiService)(&c.common)
 	c.WebhookApi = (*WebhookApiService)(&c.common)

@@ -4745,6 +4745,411 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UsererrorError'
+  /rules:
+    get:
+      operationId: spaceRuleList
+      parameters:
+        - description: Account Identifier for the Entity.
+          in: query
+          name: accountIdentifier
+          required: true
+          schema:
+            type: string
+        - description: Organization Identifier for the Entity.
+          in: query
+          name: orgIdentifier
+          required: false
+          schema:
+            type: string
+        - description: Project Identifier for the Entity.
+          in: query
+          name: projectIdentifier
+          required: false
+          schema:
+            type: string
+        - description: The substring by which the repository protection rules are filtered.
+          in: query
+          name: query
+          required: false
+          schema:
+            type: string
+        - description: The types of rules to include.
+          explode: true
+          in: query
+          name: type
+          required: false
+          schema:
+            items:
+              enum:
+                - branch
+                - tag
+                - push
+              type: string
+            type: array
+          style: form
+        - description: The order of the output.
+          in: query
+          name: order
+          required: false
+          schema:
+            default: asc
+            enum:
+              - asc
+              - desc
+            type: string
+        - description: The field by which the protection rules are sorted.
+          in: query
+          name: sort
+          required: false
+          schema:
+            default: created_at
+            enum:
+              - created_at
+              - identifier
+              - uid
+              - updated_at
+            type: string
+        - description: The page to return.
+          in: query
+          name: page
+          required: false
+          schema:
+            default: 1
+            minimum: 1
+            type: integer
+        - description: The maximum number of results to return.
+          in: query
+          name: limit
+          required: false
+          schema:
+            default: 30
+            maximum: 100
+            minimum: 1
+            type: integer
+        - description: The result should inherit entities from parent spaces.
+          in: query
+          name: inherited
+          required: false
+          schema:
+            default: false
+            type: boolean
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/OpenapiRule'
+                type: array
+          description: OK
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Not Found
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Internal Server Error
+      summary: List acc/org/proj protection rules
+      tags:
+        - rules
+    post:
+      operationId: spaceRuleAdd
+      parameters:
+        - description: Account Identifier for the Entity.
+          in: query
+          name: accountIdentifier
+          required: true
+          schema:
+            type: string
+        - description: Organization Identifier for the Entity.
+          in: query
+          name: orgIdentifier
+          required: false
+          schema:
+            type: string
+        - description: Project Identifier for the Entity.
+          in: query
+          name: projectIdentifier
+          required: false
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                definition:
+                  $ref: '#/components/schemas/OpenapiRuleDefinition'
+                description:
+                  type: string
+                identifier:
+                  type: string
+                pattern:
+                  $ref: '#/components/schemas/ProtectionPattern'
+                repo_target:
+                  $ref: '#/components/schemas/ProtectionRepoTarget'
+                state:
+                  $ref: '#/components/schemas/EnumRuleState'
+                type:
+                  $ref: '#/components/schemas/OpenapiRuleType'
+                uid:
+                  deprecated: true
+                  type: string
+              type: object
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenapiRule'
+          description: Created
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Not Found
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Internal Server Error
+      summary: Add acc/org/proj protection rule
+      tags:
+        - rules
+  '/rules/{rule_identifier}':
+    delete:
+      operationId: spaceRuleDelete
+      parameters:
+        - description: Account Identifier for the Entity.
+          in: query
+          name: accountIdentifier
+          required: true
+          schema:
+            type: string
+        - description: Organization Identifier for the Entity.
+          in: query
+          name: orgIdentifier
+          required: false
+          schema:
+            type: string
+        - description: Project Identifier for the Entity.
+          in: query
+          name: projectIdentifier
+          required: false
+          schema:
+            type: string
+        - in: path
+          name: rule_identifier
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: No Content
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Not Found
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Internal Server Error
+      summary: Delete acc/org/proj protection rule
+      tags:
+        - rules
+    get:
+      operationId: spaceRuleGet
+      parameters:
+        - description: Account Identifier for the Entity.
+          in: query
+          name: accountIdentifier
+          required: true
+          schema:
+            type: string
+        - description: Organization Identifier for the Entity.
+          in: query
+          name: orgIdentifier
+          required: false
+          schema:
+            type: string
+        - description: Project Identifier for the Entity.
+          in: query
+          name: projectIdentifier
+          required: false
+          schema:
+            type: string
+        - in: path
+          name: rule_identifier
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenapiRule'
+          description: OK
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Not Found
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Internal Server Error
+      summary: Get acc/org/proj protection rule
+      tags:
+        - rules
+    patch:
+      operationId: spaceRuleUpdate
+      parameters:
+        - description: Account Identifier for the Entity.
+          in: query
+          name: accountIdentifier
+          required: true
+          schema:
+            type: string
+        - description: Organization Identifier for the Entity.
+          in: query
+          name: orgIdentifier
+          required: false
+          schema:
+            type: string
+        - description: Project Identifier for the Entity.
+          in: query
+          name: projectIdentifier
+          required: false
+          schema:
+            type: string
+        - in: path
+          name: rule_identifier
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                definition:
+                  $ref: '#/components/schemas/OpenapiRuleDefinition'
+                description:
+                  nullable: true
+                  type: string
+                identifier:
+                  nullable: true
+                  type: string
+                pattern:
+                  $ref: '#/components/schemas/ProtectionPattern'
+                repo_target:
+                  $ref: '#/components/schemas/ProtectionRepoTarget'
+                state:
+                  $ref: '#/components/schemas/EnumRuleState'
+                type:
+                  $ref: '#/components/schemas/OpenapiRuleType'
+                uid:
+                  deprecated: true
+                  nullable: true
+                  type: string
+              type: object
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenapiRule'
+          description: OK
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Not Found
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsererrorError'
+          description: Internal Server Error
+      summary: Update acc/org/proj protection rule
+      tags:
+        - rules
   /repos/{repo_identifier}/rules:
     get:
       tags:
@@ -7016,6 +7421,8 @@ components:
           type: string
         pattern:
           $ref: '#/components/schemas/ProtectionPattern'
+        repo_target:
+          $ref: '#/components/schemas/ProtectionRepoTarget'
         state:
           $ref: '#/components/schemas/EnumRuleState'
         type:
@@ -7266,6 +7673,25 @@ components:
         exclude:
         - exclude
         - exclude
+    ProtectionRepoTarget:
+      nullable: true
+      properties:
+        exclude:
+          $ref: '#/components/schemas/ProtectionRepoTargetFilter'
+        include:
+          $ref: '#/components/schemas/ProtectionRepoTargetFilter'
+      type: object
+    ProtectionRepoTargetFilter:
+      properties:
+        ids:
+          items:
+            type: integer
+          type: array
+        patterns:
+          items:
+            type: string
+          type: array
+      type: object
     RepoBranch:
       type: object
       properties:
@@ -8658,6 +9084,8 @@ components:
           type: string
         pattern:
           $ref: '#/components/schemas/ProtectionPattern'
+        repo_target:
+          $ref: '#/components/schemas/ProtectionRepoTarget'
         state:
           $ref: '#/components/schemas/EnumRuleState'
         type:
@@ -8678,6 +9106,8 @@ components:
           nullable: true
         pattern:
           $ref: '#/components/schemas/ProtectionPattern'
+        repo_target:
+          $ref: '#/components/schemas/ProtectionRepoTarget'
         state:
           $ref: '#/components/schemas/EnumRuleState'
         type:
