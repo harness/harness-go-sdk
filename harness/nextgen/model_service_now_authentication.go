@@ -17,5 +17,6 @@ type ServiceNowAuthentication struct {
 	ServiceNowUserNamePassword *ServiceNowUserNamePassword `json:"-"`
 	ServiceNowAdfs             *ServiceNowAdfs             `json:"-"`
 	ServiceNowRefreshToken     *ServiceNowRefreshToken     `json:"-"`
+	ServiceNowJWTBearer        *ServiceNowJWTBearer        `json:"-"`
 	Spec                       json.RawMessage             `json:"spec"`
 }

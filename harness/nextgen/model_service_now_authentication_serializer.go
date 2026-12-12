@@ -27,6 +27,8 @@ func (a *ServiceNowAuthentication) UnmarshalJSON(data []byte) error {
 		err = json.Unmarshal(aux.Spec, &a.ServiceNowAdfs)
 	case ServiceNowAuthTypes.ServiceNowRefreshToken:
 		err = json.Unmarshal(aux.Spec, &a.ServiceNowRefreshToken)		
+	case ServiceNowAuthTypes.ServiceNowJWTBearer:
+		err = json.Unmarshal(aux.Spec, &a.ServiceNowJWTBearer)
 	default:
 		panic(fmt.Sprintf("unknown service now auth method type %s", a.Type_))
 	}
@@ -47,6 +49,8 @@ func (a *ServiceNowAuthentication) MarshalJSON() ([]byte, error) {
 		spec, err = json.Marshal(a.ServiceNowAdfs)
 	case ServiceNowAuthTypes.ServiceNowRefreshToken:
 		spec, err = json.Marshal(a.ServiceNowRefreshToken)		
+	case ServiceNowAuthTypes.ServiceNowJWTBearer:
+		spec, err = json.Marshal(a.ServiceNowJWTBearer)
 	default:
 		panic(fmt.Sprintf("unknown service now auth method type %s", a.Type_))
 	}

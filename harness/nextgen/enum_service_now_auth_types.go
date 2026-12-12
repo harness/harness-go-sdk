@@ -6,16 +6,19 @@ var ServiceNowAuthTypes = struct {
 	ServiceNowUserNamePassword ServiceNowAuthType
 	ServiceNowAdfs             ServiceNowAuthType
 	ServiceNowRefreshToken     ServiceNowAuthType
+	ServiceNowJWTBearer        ServiceNowAuthType
 }{
 	ServiceNowUserNamePassword: "UsernamePassword",
 	ServiceNowAdfs:             "AdfsClientCredentialsWithCertificate",
-	ServiceNowRefreshToken:     "RefreshTokenGrantType",  
+	ServiceNowRefreshToken:     "RefreshTokenGrantType",
+	ServiceNowJWTBearer:        "JWTBearer",
 }
 
 var ServiceNowAuthTypeValues = []string{
 	ServiceNowAuthTypes.ServiceNowUserNamePassword.String(),
 	ServiceNowAuthTypes.ServiceNowAdfs.String(),
 	ServiceNowAuthTypes.ServiceNowRefreshToken.String(),
+	ServiceNowAuthTypes.ServiceNowJWTBearer.String(),
 }
 
 func (e ServiceNowAuthType) String() string {
