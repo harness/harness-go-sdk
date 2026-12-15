@@ -26,6 +26,8 @@ type IacmWorkspaceResourceSummary struct {
 	Project string `json:"project"`
 	// The status of the workspace
 	Status string `json:"status,omitempty"`
+	// Tags associated with the workspace.
+	Tags map[string]string `json:"tags,omitempty"`
 	// Modified is the unix timestamp at which the resource was last modified in milliseconds.
 	Updated int64 `json:"updated"`
 }

@@ -1315,6 +1315,8 @@ List all workspaces.
      * @param "Page" (optional.Int32) -  Page is the page number to return relative to the page &#x27;limit&#x27;.
      * @param "SearchTerm" (optional.String) -  Filter results by partial name match
      * @param "Sort" (optional.String) -  Sort order for results
+     * @param "Status" (optional.Interface of []string) -  Match any workspace status.
+     * @param "Tags" (optional.Interface of []string) -  Match any tag key or key:value pair.
 @return []IacmWorkspaceResourceSummary
 */
 
@@ -1323,6 +1325,8 @@ type WorkspacesApiWorkspacesListWorkspacesOpts struct {
 	Page       optional.Int32
 	SearchTerm optional.String
 	Sort       optional.String
+	Status     optional.Interface
+	Tags       optional.Interface
 }
 
 func (a *WorkspacesApiService) WorkspacesListWorkspaces(ctx context.Context, org string, project string, harnessAccount string, localVarOptionals *WorkspacesApiWorkspacesListWorkspacesOpts) ([]IacmWorkspaceResourceSummary, *http.Response, error) {
@@ -1372,6 +1376,12 @@ func (a *WorkspacesApiService) WorkspacesListWorkspaces(ctx context.Context, org
 	}
 	if localVarOptionals != nil && localVarOptionals.Sort.IsSet() {
 		localVarQueryParams.Add("sort", parameterToString(localVarOptionals.Sort.Value(), ""))
+	}
+	if localVarOptionals != nil && localVarOptionals.Status.IsSet() {
+		addQueryParam(localVarQueryParams, "status", localVarOptionals.Status.Value(), "multi")
+	}
+	if localVarOptionals != nil && localVarOptionals.Tags.IsSet() {
+		addQueryParam(localVarQueryParams, "tags", localVarOptionals.Tags.Value(), "multi")
 	}
 	// to determine the Content-Type header
 	localVarHttpContentTypes := []string{}
