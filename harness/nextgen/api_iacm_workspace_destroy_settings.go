@@ -71,6 +71,11 @@ func (a *WorkspacesApiService) workspaceDestroySettings(
 	if resp.StatusCode >= http.StatusMultipleChoices {
 		return resp, decodeIacmError(a.client, resp, data)
 	}
+	// PUT and DELETE may succeed without a result. GET requires a settings payload.
+	if (method == http.MethodPut || method == http.MethodDelete) &&
+		(resp.StatusCode == http.StatusNoContent || len(data) == 0) {
+		return resp, nil
+	}
 	if err := a.client.decode(result, data, resp.Header.Get("Content-Type")); err != nil {
 		return resp, fmt.Errorf("decode workspace destroy settings: %w", err)
 	}

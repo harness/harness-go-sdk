@@ -33,6 +33,9 @@ Tests:
 	TestIacmWorkspaceDestroySettingsDisable
 	  DELETE sends the Terraform provisioner in the query and returns the disable status.
 
+	TestIacmWorkspaceDestroySettingsEmptySuccess
+	  PUT and DELETE accept empty 200 and 204 responses. GET still requires a payload.
+
 	TestIacmWorkspaceDestroySettingsErrors
 	  GET 404, PUT 400 and DELETE 403 preserve the HTTP status, error body and IaCM error model.
 	  Malformed JSON on a successful GET returns a decoding error.
@@ -151,7 +154,11 @@ func destroySettingsTestAPI(t *testing.T, method, query, payload string, status 
 			require.NoError(t, err)
 			assert.JSONEq(t, payload, string(data))
 		}
-		return &http.Response{StatusCode: status, Status: http.StatusText(status), Header: http.Header{"Content-Type": {"application/json"}}, Body: io.NopCloser(strings.NewReader(response))}, nil
+		header := make(http.Header)
+		if status != http.StatusNoContent {
+			header.Set("Content-Type", "application/json")
+		}
+		return &http.Response{StatusCode: status, Status: http.StatusText(status), Header: header, Body: io.NopCloser(strings.NewReader(response))}, nil
 	})
 	return client.WorkspaceApi
 }
@@ -232,6 +239,32 @@ func TestIacmWorkspaceDestroySettingsDisable(t *testing.T) {
 	got, _, err := api.DisableIacmWorkspaceDestroySettings(destroySettingsTestContext(t), "acct", "org", "proj", "ws", "terraform")
 	require.NoError(t, err)
 	assert.Equal(t, "ephemeral automation disabled", got.Status)
+}
+
+func TestIacmWorkspaceDestroySettingsEmptySuccess(t *testing.T) {
+	for _, status := range []int{http.StatusOK, http.StatusNoContent} {
+		t.Run(http.StatusText(status), func(t *testing.T) {
+			ctx := destroySettingsTestContext(t)
+			const payload = `{"pipeline_id":"destroy","delete_workspace":false}`
+			api := destroySettingsTestAPI(t, http.MethodPut, "", payload, status, "")
+			got, resp, err := api.UpsertIacmWorkspaceDestroySettings(ctx, "acct", "org", "proj", "ws", IacmWorkspaceDestroySettingsRequest{PipelineId: "destroy"})
+			require.NoError(t, err)
+			require.NotNil(t, resp)
+			assert.Equal(t, status, resp.StatusCode)
+			assert.Equal(t, IacmWorkspaceDestroySettingsResult{}, got)
+
+			api = destroySettingsTestAPI(t, http.MethodDelete, "", "", status, "")
+			got, resp, err = api.DisableIacmWorkspaceDestroySettings(ctx, "acct", "org", "proj", "ws", "")
+			require.NoError(t, err)
+			require.NotNil(t, resp)
+			assert.Equal(t, status, resp.StatusCode)
+			assert.Equal(t, IacmWorkspaceDestroySettingsResult{}, got)
+
+			api = destroySettingsTestAPI(t, http.MethodGet, "", "", status, "")
+			_, _, err = api.GetIacmWorkspaceDestroySettings(ctx, "acct", "org", "proj", "ws", "")
+			require.Error(t, err)
+		})
+	}
 }
 
 func TestIacmWorkspaceDestroySettingsErrors(t *testing.T) {
