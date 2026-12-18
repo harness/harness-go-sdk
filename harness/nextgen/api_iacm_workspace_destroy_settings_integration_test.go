@@ -182,7 +182,7 @@ func (f *workspaceDestroySettingsTestResources) deleted(t *testing.T, kind, id s
 	t.Helper()
 	if err != nil {
 		f.record(t, "cleanup_failed", kind, id)
-		t.Errorf("could not delete %s %s (%T)", kind, id, err)
+		t.Errorf("could not delete %s %s: %v", kind, id, err)
 		return
 	}
 	f.record(t, "deleted", kind, id)

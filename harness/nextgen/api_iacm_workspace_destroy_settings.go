@@ -1,6 +1,7 @@
 package nextgen
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"io"
@@ -73,7 +74,7 @@ func (a *WorkspacesApiService) workspaceDestroySettings(
 	}
 	// PUT and DELETE may succeed without a result. GET requires a settings payload.
 	if (method == http.MethodPut || method == http.MethodDelete) &&
-		(resp.StatusCode == http.StatusNoContent || len(data) == 0) {
+		(resp.StatusCode == http.StatusNoContent || len(bytes.TrimSpace(data)) == 0) {
 		return resp, nil
 	}
 	if err := a.client.decode(result, data, resp.Header.Get("Content-Type")); err != nil {
