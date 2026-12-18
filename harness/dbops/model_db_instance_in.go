@@ -29,4 +29,6 @@ type DbInstanceIn struct {
 	Context string `json:"context,omitempty"`
 	// Placeholder replacement in migration scripts.
 	SubstituteProperties map[string]string `json:"substituteProperties,omitempty"`
+	// Per-instance values for the connector's URL template variables.
+	ConnectorInputs map[string]string `json:"connectorInputs,omitempty"`
 }

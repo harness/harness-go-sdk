@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Connector** | **string** | DB Connector | [default to null]
 **Context** | **string** | Liquibase context | [optional] [default to null]
 **SubstituteProperties** | **map[string]string** | Placeholder replacement in migration scripts. | [optional] [default to null]
+**ConnectorInputs** | **map[string]string** | Per-instance values for the connector&#x27;s URL template variables. | [optional] [default to null]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -1779,6 +1779,13 @@ components:
           description: Placeholder replacement in migration scripts.
           x-stoplight:
             id: ylfffbh8lhcwr
+        connectorInputs:
+          maxProperties: 128
+          type: object
+          additionalProperties:
+            type: string
+            maxLength: 1024
+          description: Per-instance values for the connector's URL template variables.
       description: Database Instance Request
       x-stoplight:
         id: 1li73zi9bs5oi
@@ -1848,6 +1855,11 @@ components:
           description: Placeholder replacement in migration scripts.
           x-stoplight:
             id: zk5v0mxn7p4ns
+        connectorInputs:
+          type: object
+          additionalProperties:
+            type: string
+          description: Per-instance values for the connector's URL template variables.
       description: Database Instance Response
       example:
         identifier: identifier
@@ -2966,6 +2978,13 @@ components:
                 description: Placeholder replacement in migration scripts.
                 x-stoplight:
                   id: 411rxl6wqmjnm
+              connectorInputs:
+                maxProperties: 128
+                type: object
+                additionalProperties:
+                  type: string
+                  maxLength: 1024
+                description: Per-instance values for the connector's URL template variables.
           examples:
             example-1:
               value:
