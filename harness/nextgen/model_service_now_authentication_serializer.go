@@ -26,7 +26,7 @@ func (a *ServiceNowAuthentication) UnmarshalJSON(data []byte) error {
 	case ServiceNowAuthTypes.ServiceNowAdfs:
 		err = json.Unmarshal(aux.Spec, &a.ServiceNowAdfs)
 	case ServiceNowAuthTypes.ServiceNowRefreshToken:
-		err = json.Unmarshal(aux.Spec, &a.ServiceNowRefreshToken)		
+		err = json.Unmarshal(aux.Spec, &a.ServiceNowRefreshToken)
 	case ServiceNowAuthTypes.ServiceNowJWTBearer:
 		err = json.Unmarshal(aux.Spec, &a.ServiceNowJWTBearer)
 	default:
@@ -48,7 +48,7 @@ func (a *ServiceNowAuthentication) MarshalJSON() ([]byte, error) {
 	case ServiceNowAuthTypes.ServiceNowAdfs:
 		spec, err = json.Marshal(a.ServiceNowAdfs)
 	case ServiceNowAuthTypes.ServiceNowRefreshToken:
-		spec, err = json.Marshal(a.ServiceNowRefreshToken)		
+		spec, err = json.Marshal(a.ServiceNowRefreshToken)
 	case ServiceNowAuthTypes.ServiceNowJWTBearer:
 		spec, err = json.Marshal(a.ServiceNowJWTBearer)
 	default:
