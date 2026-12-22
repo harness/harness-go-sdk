@@ -16,6 +16,8 @@ type IacmProjectDriftConfigRequestBody struct {
 	RunEvery int32 `json:"run_every"`
 	// Unit for RunEvery interval
 	RunEveryUnit string `json:"run_every_unit"`
+	// Time of day (HH:MM, 24-hour, UTC) at which a days schedule runs; defaults to 00:00 and is ignored for other units
+	StartTime string `json:"start_time,omitempty"`
 }
 
 type IacmProjectDriftConfigResponse struct {
@@ -29,4 +31,6 @@ type IacmProjectDriftConfigResponse struct {
 	RunEvery int32 `json:"run_every,omitempty"`
 	// Unit for RunEvery interval
 	RunEveryUnit string `json:"run_every_unit,omitempty"`
+	// Time of day (HH:MM, 24-hour, UTC) a days schedule runs; set when the schedule is configured
+	StartTime string `json:"start_time,omitempty"`
 }
