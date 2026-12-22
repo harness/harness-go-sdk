@@ -18,7 +18,7 @@ type CreatePlaybookResponse struct {
 	// Timestamp when the resource was created.
 	Created int64 `json:"created"`
 	// The environment vars in the playbook
-	EnvVars string `json:"env_vars,omitempty"`
+	EnvVars map[string]AnsibleVariable `json:"env_vars,omitempty"`
 	// The unique identifier for this playbook
 	Identifier string `json:"identifier"`
 	// Name is the human readable name
@@ -42,5 +42,5 @@ type CreatePlaybookResponse struct {
 	// Timestamp when the resource was last updated.
 	Updated int64 `json:"updated"`
 	// The vars in the playbook
-	Vars string `json:"vars,omitempty"`
+	Vars map[string]AnsibleVariable `json:"vars,omitempty"`
 }
