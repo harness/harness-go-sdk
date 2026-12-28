@@ -13,7 +13,7 @@ type ManualInventory struct {
 	EnvVars map[string]AnsibleVariable `json:"env_vars,omitempty"`
 	// The groups in the inventory
 	Groups map[string]AnsibleGroup `json:"groups"`
-	// The hosts in the inventory that belong to no group
+	// Every host in the inventory with its vars, including hosts that belong to no group
 	Hosts map[string]AnsibleHost `json:"hosts,omitempty"`
 	// The vars in the inventory
 	Vars map[string]AnsibleVariable `json:"vars,omitempty"`

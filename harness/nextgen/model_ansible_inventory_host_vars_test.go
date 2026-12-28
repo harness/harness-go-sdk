@@ -12,10 +12,10 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// IAC-11589: host-level vars on manual inventories. The server returns hosts
-// that belong to no group under a top-level "hosts" key, and its create-host
-// endpoint is an upsert that keeps a field sent as null but clears one sent as
-// an empty list.
+// IAC-11589: host-level vars on manual inventories. The server returns every
+// host with its vars under a top-level "hosts" key, which is the only place a
+// host in no group appears. Its create-host endpoint is an upsert that keeps a
+// field sent as null but clears one sent as an empty list.
 
 const manualInventoryWithHostsData = `{
 	"groups": {
@@ -29,6 +29,10 @@ const manualInventoryWithHostsData = `{
 		}
 	},
 	"hosts": {
+		"web1.example.com": {
+			"ansible_port": {"key": "ansible_port", "value": "2222", "value_type": "string"}
+		},
+		"web2.example.com": null,
 		"bastion.example.com": {
 			"ansible_user": {"key": "ansible_user", "value": "admin", "value_type": "string"}
 		}
@@ -44,6 +48,10 @@ func TestManualInventory_DecodesGroupedAndUngroupedHostVars(t *testing.T) {
 	}, inv.Groups["web"].Hosts["web1.example.com"])
 	assert.Nil(t, inv.Groups["web"].Hosts["web2.example.com"])
 	assert.Equal(t, map[string]AnsibleHost{
+		"web1.example.com": {
+			"ansible_port": {Key: "ansible_port", Value: "2222", ValueType: "string"},
+		},
+		"web2.example.com": nil,
 		"bastion.example.com": {
 			"ansible_user": {Key: "ansible_user", Value: "admin", ValueType: "string"},
 		},
