@@ -8,11 +8,14 @@
  */
 package nextgen
 
+// CreateInventoryHostRequest creates a host or, if it already exists, replaces it.
+// Groups and Vars deliberately lack omitempty: the server keeps the current value
+// for null (nil) but clears it for an empty list, so an empty list must be sent.
 type CreateInventoryHostRequest struct {
 	// Groups is the list of groups the host belongs to.
-	Groups []string `json:"groups,omitempty"`
+	Groups []string `json:"groups"`
 	// Host address is the address of the host.
 	HostAddress string `json:"host_address"`
 	// Vars is the variables associated with the host.
-	Vars []AnsibleVariable `json:"vars,omitempty"`
+	Vars []AnsibleVariable `json:"vars"`
 }
