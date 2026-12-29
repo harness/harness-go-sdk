@@ -266,6 +266,7 @@ type APIClient struct {
 	ModuleRegistryApi             *ModuleRegistryApiService
 	ProviderRegistryApi           *ProviderRegistryApiService
 	VariableSetsApi               *VariableSetsApiService
+	ConfigurationVariableSetsApi  *ConfigurationVariableSetsApiService
 	AnsibleApi                    *AnsibleApiService
 	IacmProjectDriftConfigApi     *IacmProjectDriftConfigApiService
 	IacmWorkspaceDriftConfigApi   *IacmWorkspaceDriftConfigApiService
@@ -404,6 +405,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ModuleRegistryApi = (*ModuleRegistryApiService)(&c.common)
 	c.ProviderRegistryApi = (*ProviderRegistryApiService)(&c.common)
 	c.VariableSetsApi = (*VariableSetsApiService)(&c.common)
+	c.ConfigurationVariableSetsApi = (*ConfigurationVariableSetsApiService)(&c.common)
 	c.AnsibleApi = (*AnsibleApiService)(&c.common)
 	c.IacmProjectDriftConfigApi = (*IacmProjectDriftConfigApiService)(&c.common)
 	c.IacmWorkspaceDriftConfigApi = (*IacmWorkspaceDriftConfigApiService)(&c.common)
