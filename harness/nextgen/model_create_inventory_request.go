@@ -20,6 +20,7 @@ type CreateInventoryRequest struct {
 	// Name is the human readable name
 	Name          string         `json:"name"`
 	PluginOptions *PluginOptions `json:"plugin_options,omitempty"`
+	RemoteSource  *RemoteSource  `json:"remote_source,omitempty"`
 	// Tags associated with the inventory
 	Tags []string `json:"tags,omitempty"`
 	// Type indicates what kind of inventory this is
