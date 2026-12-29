@@ -27674,6 +27674,115 @@ paths:
             application/yaml:
               schema:
                 $ref: '#/components/schemas/ResponseDTOListSettingUpdateResponseDTO'
+  /pipeline/api/pipelines/execution/list-repositories:
+    get:
+      tags:
+        - Execution Details
+      summary: List repositories
+      description: Returns a list of repositories for pipelines created in this scope.
+      operationId: getExecutionRepositoriesList
+      parameters:
+        - name: accountIdentifier
+          in: query
+          description: Account Identifier for the Entity.
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: string
+        - name: orgIdentifier
+          in: query
+          description: Organization Identifier for the Entity. Leave empty for account scope.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+        - name: projectIdentifier
+          in: query
+          description: Project Identifier for the Entity. Leave empty for account or organization scope.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+        - name: pipelineIdentifier
+          in: query
+          description: Pipeline Identifier filter if exact pipelines needs to be filtered.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+      responses:
+        default:
+          description: Returns a list of all the repositories for Pipeline created in this scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseDTOPMSPipelineListRepoResponse'
+            application/yaml:
+              schema:
+                $ref: '#/components/schemas/ResponseDTOPMSPipelineListRepoResponse'
+  /pipeline/api/pipelines/execution/list-branches:
+    get:
+      tags:
+        - Execution Details
+      summary: List Branches
+      description: Returns a list of branches the pipeline was executed from.
+      operationId: getExecutionBranchesList
+      parameters:
+        - name: accountIdentifier
+          in: query
+          description: Account Identifier for the Entity.
+          required: true
+          style: form
+          explode: true
+          schema:
+            type: string
+        - name: orgIdentifier
+          in: query
+          description: Organization Identifier for the Entity. Leave empty for account scope.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+        - name: projectIdentifier
+          in: query
+          description: Project Identifier for the Entity. Leave empty for account or organization scope.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+        - name: pipelineIdentifier
+          in: query
+          description: Pipeline Identifier filter if exact pipelines needs to be filtered.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+        - name: repoName
+          in: query
+          description: Repository name filter.
+          required: false
+          style: form
+          explode: true
+          schema:
+            type: string
+      responses:
+        default:
+          description: Returns a list of branches the pipeline was executed from
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseDTOPMSPipelineListBranchesResponse'
+            application/yaml:
+              schema:
+                $ref: '#/components/schemas/ResponseDTOPMSPipelineListBranchesResponse'
+
 components:
   schemas:
     NotificationChannelListResponse:
@@ -387777,6 +387886,51 @@ components:
           type: object
         correlationId:
           type: string
+    PMSPipelineListRepoResponse:
+      title: PMSPipelineListRepoResponse
+      description: This is the list of repositories for pipelines created.
+      type: object
+      properties:
+        repositories:
+          type: array
+          description: Contains the list of repositories from the execution
+          items:
+            type: string
+    PMSPipelineListBranchesResponse:
+      title: PMSPipelineListBranchesResponse
+      description: This is the list of branches for a given pipelines
+      type: object
+      properties:
+        branches:
+          type: array
+          description: Contains the list of branches for a given pipeline
+          items:
+            type: string
+    ResponseDTOPMSPipelineListRepoResponse:
+      title: ResponseDTOPMSPipelineListRepoResponse
+      type: object
+      properties:
+        status:
+          type: string
+        data:
+          $ref: '#/components/schemas/PMSPipelineListRepoResponse'
+        metaData:
+          type: object
+        correlationId:
+          type: string
+    ResponseDTOPMSPipelineListBranchesResponse:
+      title: ResponseDTOPMSPipelineListBranchesResponse
+      type: object
+      properties:
+        status:
+          type: string
+        data:
+          $ref: '#/components/schemas/PMSPipelineListBranchesResponse'
+        metaData:
+          type: object
+        correlationId:
+          type: string
+
   securitySchemes:
     ApiKey:
       type: apiKey

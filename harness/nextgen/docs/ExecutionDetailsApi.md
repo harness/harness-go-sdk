@@ -4,6 +4,8 @@ All URIs are relative to *https://app.harness.io/gateway*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**GetExecutionBranchesList**](ExecutionDetailsApi.md#GetExecutionBranchesList) | **Get** /pipeline/api/pipelines/execution/list-branches | List Branches
+[**GetExecutionRepositoriesList**](ExecutionDetailsApi.md#GetExecutionRepositoriesList) | **Get** /pipeline/api/pipelines/execution/list-repositories | List repositories
 [**GetExecutionDetail**](ExecutionDetailsApi.md#GetExecutionDetail) | **Get** /pipeline/api/pipelines/execution/{planExecutionId} | Get the Pipeline Execution details for given PlanExecution Id
 [**GetInputsetYaml**](ExecutionDetailsApi.md#GetInputsetYaml) | **Get** /pipeline/api/pipelines/execution/{planExecutionId}/inputset | Get the Input Set YAML used for given Plan Execution
 [**GetInputsetYamlV2**](ExecutionDetailsApi.md#GetInputsetYamlV2) | **Get** /pipeline/api/pipelines/execution/{planExecutionId}/inputsetV2 | Get the Input Set YAML used for given Plan Execution
@@ -220,5 +222,82 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: application/json
 - **Accept**: application/json, application/yaml
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **GetExecutionBranchesList**
+> ResponseDtopmsPipelineListBranchesResponse GetExecutionBranchesList(ctx, accountIdentifier, optional)
+List Branches
+
+Returns a list of branches the pipeline was executed from.
+
+### Required Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+  **accountIdentifier** | **string**| Account Identifier for the Entity. |
+ **optional** | ***ExecutionDetailsApiGetExecutionBranchesListOpts** | optional parameters | nil if no parameters
+
+### Optional Parameters
+Optional parameters are passed through a pointer to a ExecutionDetailsApiGetExecutionBranchesListOpts struct
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **orgIdentifier** | **optional.String**| Organization Identifier for the Entity. Leave empty for account scope. |
+ **projectIdentifier** | **optional.String**| Project Identifier for the Entity. Leave empty for account or organization scope. |
+ **pipelineIdentifier** | **optional.String**| Pipeline Identifier filter if exact pipelines needs to be filtered. |
+ **repoName** | **optional.String**| Repository name filter. |
+
+### Return type
+
+[**ResponseDtopmsPipelineListBranchesResponse**](ResponseDtopmsPipelineListBranchesResponse.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/yaml
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **GetExecutionRepositoriesList**
+> ResponseDtopmsPipelineListRepoResponse GetExecutionRepositoriesList(ctx, accountIdentifier, optional)
+List repositories
+
+Returns a list of repositories for pipelines created in this scope.
+
+### Required Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+  **accountIdentifier** | **string**| Account Identifier for the Entity. |
+ **optional** | ***ExecutionDetailsApiGetExecutionRepositoriesListOpts** | optional parameters | nil if no parameters
+
+### Optional Parameters
+Optional parameters are passed through a pointer to a ExecutionDetailsApiGetExecutionRepositoriesListOpts struct
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **orgIdentifier** | **optional.String**| Organization Identifier for the Entity. Leave empty for account scope. |
+ **projectIdentifier** | **optional.String**| Project Identifier for the Entity. Leave empty for account or organization scope. |
+ **pipelineIdentifier** | **optional.String**| Pipeline Identifier filter if exact pipelines needs to be filtered. |
+
+### Return type
+
+[**ResponseDtopmsPipelineListRepoResponse**](ResponseDtopmsPipelineListRepoResponse.md)
+
+### Authorization
+
+[ApiKey](../README.md#ApiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/yaml
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -180,6 +180,8 @@ Class | Method | HTTP request | Description
 *ExecutionDetailsApi* | [**GetInputsetYaml**](docs/ExecutionDetailsApi.md#getinputsetyaml) | **Get** /pipeline/api/pipelines/execution/{planExecutionId}/inputset | Get the Input Set YAML used for given Plan Execution
 *ExecutionDetailsApi* | [**GetInputsetYamlV2**](docs/ExecutionDetailsApi.md#getinputsetyamlv2) | **Get** /pipeline/api/pipelines/execution/{planExecutionId}/inputsetV2 | Get the Input Set YAML used for given Plan Execution
 *ExecutionDetailsApi* | [**GetListOfExecutions**](docs/ExecutionDetailsApi.md#getlistofexecutions) | **Post** /pipeline/api/pipelines/execution/summary | Gets list of Executions of Pipelines for specific filters.
+*ExecutionDetailsApi* | [**GetExecutionBranchesList**](docs/ExecutionDetailsApi.md#getexecutionbrancheslist) | **Get** /pipeline/api/pipelines/execution/list-branches | List Branches
+*ExecutionDetailsApi* | [**GetExecutionRepositoriesList**](docs/ExecutionDetailsApi.md#getexecutionrepositorieslist) | **Get** /pipeline/api/pipelines/execution/list-repositories | List repositories
 *FeatureFlagsApi* | [**CreateFeatureFlag**](docs/FeatureFlagsApi.md#createfeatureflag) | **Post** /cf/admin/features | Creates a Feature Flag
 *FeatureFlagsApi* | [**DeleteFeatureFlag**](docs/FeatureFlagsApi.md#deletefeatureflag) | **Delete** /cf/admin/features/{identifier} | Delete a Feature Flag
 *FeatureFlagsApi* | [**GetAllFeatures**](docs/FeatureFlagsApi.md#getallfeatures) | **Get** /cf/admin/features | Returns all Feature Flags for the project
@@ -1141,6 +1143,8 @@ Class | Method | HTTP request | Description
  - [PipelineWrapperResponse](docs/PipelineWrapperResponse.md)
  - [PlanExecution](docs/PlanExecution.md)
  - [PlanExecutionResponse](docs/PlanExecutionResponse.md)
+ - [PmsPipelineListBranchesResponse](docs/PmsPipelineListBranchesResponse.md)
+ - [PmsPipelineListRepoResponse](docs/PmsPipelineListRepoResponse.md)
  - [PmsPipelineResponse](docs/PmsPipelineResponse.md)
  - [PmsPipelineSummaryResponse](docs/PmsPipelineSummaryResponse.md)
  - [PolicyMetadata](docs/PolicyMetadata.md)
@@ -1365,6 +1369,8 @@ Class | Method | HTTP request | Description
  - [ResponseDtoecsRecommendationDto](docs/ResponseDtoecsRecommendationDto.md)
  - [ResponseDtongTriggerDetailsResponseDto](docs/ResponseDtongTriggerDetailsResponseDto.md)
  - [ResponseDtongTriggerResponse](docs/ResponseDtongTriggerResponse.md)
+ - [ResponseDtopmsPipelineListBranchesResponse](docs/ResponseDtopmsPipelineListBranchesResponse.md)
+ - [ResponseDtopmsPipelineListRepoResponse](docs/ResponseDtopmsPipelineListRepoResponse.md)
  - [ResponseDtopmsPipelineResponse](docs/ResponseDtopmsPipelineResponse.md)
  - [ResponseDtopmsPipelineSummaryResponse](docs/ResponseDtopmsPipelineSummaryResponse.md)
  - [ResponseDtoprDetails](docs/ResponseDtoprDetails.md)
